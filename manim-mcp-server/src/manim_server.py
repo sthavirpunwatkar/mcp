@@ -24,7 +24,7 @@ def execute_manim_code(manim_code: str) -> str:
         
         # Run Manim with the same Python environment as the server
         result = subprocess.run(
-            [sys.executable, "-m", "manim", "-ql", script_path],
+            [sys.executable, "-m", "manim", "-p", "-ql", script_path],
             capture_output=True,
             text=True,
             cwd=tmpdir
