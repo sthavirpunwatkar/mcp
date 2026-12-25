@@ -1,12 +1,11 @@
-import subprocess
 import os
 import shutil
-from mcp.server.mcpserver import MCPServer
+import subprocess
+import sys
 
-mcp = MCPServer()
+from fastmcp import FastMCP
 
-# Get Manim executable path from environment variables or assume it's in the system PATH
-MANIM_EXECUTABLE = os.getenv("MANIM_EXECUTABLE", "manim")   #MANIM_PATH "/Users/[Your_username]/anaconda3/envs/manim2/Scripts/manim.exe"
+mcp = FastMCP("ManimServer")
 
 TEMP_DIRS = {}
 BASE_DIR = os.environ.get("MANIM_OUTPUT_DIR", "/tmp/manim-mcp/media")
@@ -23,9 +22,9 @@ def execute_manim_code(manim_code: str) -> str:
         with open(script_path, "w") as script_file:
             script_file.write(manim_code)
         
-        # Execute Manim with the correct path
+        # Run Manim with the same Python environment as the server
         result = subprocess.run(
-            [MANIM_EXECUTABLE, "-p", script_path], #MANIM_PATH "/Users/[Your_username]/anaconda3/envs/manim2/Scripts/manim.exe"
+            [sys.executable, "-m", "manim", "-ql", script_path],
             capture_output=True,
             text=True,
             cwd=tmpdir
@@ -48,8 +47,14 @@ def execute_manim_code(manim_code: str) -> str:
 def cleanup_manim_temp_dir(directory: str) -> str:
     """Clean up the specified Manim temporary directory after execution."""
     try:
-        if os.path.exists(directory):
-            shutil.rmtree(directory)
+        # Only allow deleting folders inside the Manim output folder
+        target = os.path.realpath(directory)
+        base = os.path.realpath(BASE_DIR)
+        if not target.startswith(base + os.sep):
+            return "Refused: directory is outside the Manim output folder"
+
+        if os.path.exists(target):
+            shutil.rmtree(target)
             return f"Cleanup successful for directory: {directory}"
         else:
             return f"Directory not found: {directory}"
