@@ -11,6 +11,7 @@ This is an MCP (Model Context Protocol) server that executes Manim animation cod
 
 - Executes Manim Python scripts.
 - Saves animation output in a visible media folder.
+- Opens the rendered video in the system's default media player after rendering.
 - Allows users to clean up temporary files after execution.
 - Portable and configurable via environment variables.
 
@@ -105,10 +106,6 @@ This ensures that Claude can communicate with the Manim MCP server to generate a
 
 This MCP server is licensed under the MIT License. This means you are free to use, modify, and distribute the software, subject to the terms and conditions of the MIT License. For more details, please see the LICENSE file in the project repository.
 
-## Author
-
-Created by **[abhiemj](https://github.com/abhiemj)**. Contributions welcome! 🚀
-
 ### **Listed in Awesome MCP Servers**  
 This repository is featured in the [Awesome MCP Servers](https://github.com/punkpeye/awesome-mcp-servers) repository under the **Animation & Video** category. Check it out along with other great MCP server implementations!
 
@@ -117,6 +114,3 @@ This repository is featured in the [Awesome MCP Servers](https://github.com/punk
 - Thanks to the [Manim Community](https://www.manim.community/) for their amazing animation library.  
 - Inspired by the open-source MCP ecosystem.
 
-## Find me at
-<a href="https://www.instagram.com/aiburner_official" target="blank"><img align="center" src="https://raw.githubusercontent.com/rahuldkjain/github-profile-readme-generator/master/src/images/icons/Social/instagram.svg" alt="aiburner_official" height="30" width="40" /></a>
-@aiburner_official
